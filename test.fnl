@@ -1,5 +1,5 @@
 (import-macros 
-  {: def : get : str}
+  {: def : get : str : defn}
   :clojure)
 
 (macro wrap [a b c]
@@ -20,3 +20,6 @@
 (assert-eq (get c :b) 2)
 
 (assert-eq (str 1 2 3) "123")
+
+(defn test1 [] "test1")
+(assert-eq (test1) "test1")

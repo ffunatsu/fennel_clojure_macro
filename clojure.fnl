@@ -7,6 +7,10 @@
 (fn str [& args]
   `(.. ,(unpack args)))
 
+(fn defn [& args]
+  `(fn ,(unpack args)))
+
 {:def def
  :get get
- :str str}
+ :str str
+ :defn defn}
