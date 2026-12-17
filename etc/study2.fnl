@@ -1,33 +1,26 @@
-(local a "a")
-
-a
-
-;------
-
-(macro postfix3 [[x1 x2 x3]]
-  (list x3 x2 x1))
-
-(postfix3 ("world" "hello" print))
-
-(macrodebug (postfix3 ("world" "hello" print)))
-
-;------
-
-(macro my-max [x y]
-  `(let [x# ,x y# ,y]
-     (if (< x# y#) y# x#)))
-
-(my-max 1 2)
-
-(macrodebug (my-max 1 2))
-
-;------
-
 (macro def [x1 x2]
   `(local ,x1 ,x2))
 
-(def b "B!")
+(def b [1 2 3])
+(def b [1,2,3])
 
-(macrodebug (def b "a"))
+;(macrodebug (def b "a"))
 
 b
+
+(def c {:a 1 :b 2})
+
+c
+
+(fn get [x1 x2]
+  (. x1 x2))
+
+(:a c)
+(get c :a)
+
+(. c :a)
+(. b 1)
+(. b 2)
+
+(get b 1)
+(get b 2)
