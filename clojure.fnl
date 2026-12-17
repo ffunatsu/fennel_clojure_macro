@@ -4,5 +4,9 @@
 (fn get [x1 x2]
   `(. ,x1 ,x2))
 
+(fn str [& args]
+  `(.. ,(unpack args)))
+
 {:def def
- :get get}
+ :get get
+ :str str}

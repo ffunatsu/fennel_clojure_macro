@@ -1,5 +1,5 @@
 (import-macros 
-  {: def : get}
+  {: def : get : str}
   :clojure)
 
 (macro dummy [a b c]
@@ -18,3 +18,5 @@
 (def c {:a "A" :b 2})
 (assert-eq (get c :a) "A")
 (assert-eq (get c :b) 2)
+
+(assert-eq (str 1 2 3) "123")
