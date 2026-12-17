@@ -22,4 +22,6 @@
 (assert-eq (str 1 2 3) "123")
 
 (defn test1 [] "test1")
+(defn add [a b] (+ a b))
 (assert-eq (test1) "test1")
+(assert-eq (add 1 2) 3)
